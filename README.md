@@ -12,9 +12,12 @@ It currently recognizes four meters: Tawil, Basit, Wafir and Kamil.
 
 The verse needs to be fully vowelled (with harakat), and it still makes mistakes sometimes.
 
+## 🔗 Try it online
+**[Open Arud Analyzer](https://arud-analyzer.streamlit.app)**
 
+No installation needed.
 
-\## Run it
+\## Run it locally
 
 ```bash
 
