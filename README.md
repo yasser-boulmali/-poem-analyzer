@@ -24,3 +24,4 @@ python -m streamlit run app.py
 
 ```
 
+[العربية](README.ar.md)
