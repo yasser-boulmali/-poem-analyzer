@@ -20,7 +20,6 @@ st.title("محلل العروض")
 st.info("""
 **نسخة أولية، وقد تخطئ أحيانًا.**
 
-- تعرف أربعة بحور فقط: الطويل، البسيط، الوافر، الكامل.
 - اكتب البيت **مشكولًا** تشكيلًا كاملًا, بما في ذلك السكون .
 - اكتب كل شطر في حقله، وصِل الحروف المفردة (مثل الواو) بما بعدها.
 """)
@@ -29,7 +28,7 @@ sadr = col1.text_input("الصدر")
 ajz = col2.text_input("العجز")
 poem = f"{sadr} * {ajz}"
 
-if st.button("حلّل", type="primary", use_container_width=True):
+if st.button("حلّل", type="primary", width="stretch"):
     try:
         first, second = split_hemistichs(poem)
         firstPattern = patterns.patterns(normalizer.normalizing(first))
@@ -37,14 +36,24 @@ if st.button("حلّل", type="primary", use_container_width=True):
         label = meters.match_meter(firstPattern, secondPattern, meters.meters, meters.names)
         if not label:
             firstPattern = patterns.patterns(normalizer.normalizing(first), True)
+            secondPattern = patterns.patterns(normalizer.normalizing(second))
+            label = meters.match_meter(firstPattern, secondPattern, meters.meters, meters.names)
+        if not label:
+            firstPattern = patterns.patterns(normalizer.normalizing(first))
+            secondPattern = patterns.patterns(normalizer.normalizing(second), True)   
+            label = meters.match_meter(firstPattern, secondPattern, meters.meters, meters.names)     
+        if not label:
+            firstPattern = patterns.patterns(normalizer.normalizing(first), True)
             secondPattern = patterns.patterns(normalizer.normalizing(second), True)
             label = meters.match_meter(firstPattern, secondPattern, meters.meters, meters.names)
-        if label:
-            st.success(f"البيت على بحر {label}")
+        if len(label)==1:
+            st.success(f"البيت على بحر {label[0]}")
+        elif len(label)>1:
+            st.success("يحتمل أن يكون البيت على بحر "+ " أو ".join(label))
         else:
             st.warning("لم يطابق البيت أحد البحور الأربعة")
             for word in f"{sadr} {ajz}".split():
-                if not any("\u064B" <= c <= "\u0652" for c in word):
+                if not any("\u064B" <= c <= "\u0652" for c in word) and any("\u0621" <= c <= "\u064A" for c in word):
                     st.info(f"الكلمة «{word}» بلا تشكيل")
     except ValueError as e:
         st.error(str(e))

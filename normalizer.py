@@ -1,4 +1,5 @@
 import unicodedata
+import re
 def replace_tanween_char(c):
   tanweenFatha="\u064B"
   tanweenDamma="\u064C"
@@ -144,15 +145,29 @@ def normalizing_dictionary(s):
     "مِائَةٍ": "مِئَةٍ",
     "مِائَةً": "مِئَةً",
     "أُولَاتُ": "أُلَاتُ",
+    "هَذِي": "هَاذِي",
+    "لَكِنِّي": "لَاكِنِّي",
+    "لَكِنَّمَا": "لَاكِنَّمَا",
+    "دَاوُدَ": "دَاوُودَ",
+    "دَاوُدِ": "دَاوُودِ",
+    "إِلَهٍ": "إِلَاهٍ",
+    "إِلَهَكَ": "إِلَاهَكَ",
+    "اللَّهْ": "اللَّاهْ",
+    "لرَّحْمَنِ": "لرَّحْمَانِ",
 }
-  if s in exceptions.keys():
-    return exceptions[s]
-  if s[0] in "وكفبلت" and s[1] in ["\u064E","\u064F","\u0650"]:
-    if s[2:] in exceptions.keys():
-      return s[:2]+exceptions[s[2:]]
-  return s
+  i = 0
+  while True:
+    if s[i:] in exceptions:
+      return s[:i] + exceptions[s[i:]]
+    if len(s) > i+2 and s[i] in "أوكفبلت" and s[i+1] in "\u064E\u064F\u0650":
+      i += 2
+    else:
+      return s
 def normalizing_word(s):
   s = unicodedata.normalize("NFC", s)
+  s = s.replace("\u0649\u0670", "\u0649")        
+  s = s.replace("\u064E\u0670", "\u064E\u0627")  
+  s = s.replace("\u0670", "\u064E\u0627")       
   if s.endswith(("وا","و\u0652ا")):
     s=s[:-1]
   s=s.replace("آ","أ\u064Eا")
@@ -164,9 +179,10 @@ def normalizing_word(s):
   s=replace_tanween(s)
   return s
 def normalizing(l):
-  l = l.translate(str.maketrans("", "", "،؛؟«».,;:?!-…()[]\"'ـ"))
+  l = unicodedata.normalize("NFC", l)
+  l = l.replace("\u06CC", "\u064A").replace("\u06A9", "\u0643").replace("\u0671", "\u0627")
+  l = re.sub(r"[^\u0621-\u063A\u0641-\u0652\u0670\s]", "", l)
   result=[]
-  s=l.split()
-  for i in range(len(s)):
-    result.append(normalizing_word(s[i]))
+  for word in l.split():
+    result.append(normalizing_word(word))
   return " ".join(result)
