@@ -51,7 +51,7 @@ if st.button("حلّل", type="primary", width="stretch"):
         elif len(label)>1:
             st.success("يحتمل أن يكون البيت على بحر "+ " أو ".join(label))
         else:
-            st.warning("لم يطابق البيت أحد البحور الأربعة")
+            st.warning("لم يطابق البيت أي\u0651ا من البحور")
             for word in f"{sadr} {ajz}".split():
                 if not any("\u064B" <= c <= "\u0652" for c in word) and any("\u0621" <= c <= "\u064A" for c in word):
                     st.info(f"الكلمة «{word}» بلا تشكيل")
