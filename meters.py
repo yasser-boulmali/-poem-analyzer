@@ -324,35 +324,20 @@ names = {
     "mutadarak": "المتدارك",
     "mutadarak_majzu": "مجزوء المتدارك",
 }
-def match_meter_sadr(firstPattern,meters,names):
-    sadr=[]
+def match_meter_part(halfPattern,meters,names,part):
+    label=[]
     for meter in meters.keys():     
         pattern=""
-        for position in meters[meter]["sadr"]:
+        for position in meters[meter][part]:
             pattern+="("+ "|".join(position) + ")"
-        if re.fullmatch(pattern,firstPattern):
-            sadr.append(names[meter])
-    if sadr==[]:
-        return None
-    return sadr
-def match_meter_ajz(secondPattern,meters,names):
-    ajz=[]
-    for meter in meters.keys():     
-        pattern=""
-        for position in meters[meter]["ajz"]:
-            pattern+="("+ "|".join(position) + ")"
-        if re.fullmatch(pattern,secondPattern):
-            ajz.append(names[meter])
-    if ajz==[]:
-        return None
-    return ajz
+        if re.fullmatch(pattern,halfPattern):
+            label.append(names[meter])
+    return label
 def match_meter(firstPattern,secondPattern,meters,names):
-    sadr=match_meter_sadr(firstPattern,meters,names)
-    ajz=match_meter_ajz(secondPattern,meters,names)
+    sadr=match_meter_part(firstPattern,meters,names,'sadr')
+    ajz=match_meter_part(secondPattern,meters,names,'ajz')
     meter=[]
-    if sadr!=None and ajz!=None:
-        for sadrpossible in sadr:
-            for ajzpossible in ajz:
-                if sadrpossible==ajzpossible:
-                    meter.append(sadrpossible)
+    for sadrpossible in sadr:
+        if sadrpossible in ajz:
+            meter.append(sadrpossible)
     return meter

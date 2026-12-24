@@ -1,9 +1,5 @@
 import streamlit as st
-from splitter import split_hemistichs
-import patterns
-import normalizer
-import meters
-
+from analyse import analyser
 st.set_page_config(page_title="محلل العروض", page_icon="📜")
 
 st.markdown("""
@@ -30,22 +26,7 @@ poem = f"{sadr} * {ajz}"
 
 if st.button("حلّل", type="primary", width="stretch"):
     try:
-        first, second = split_hemistichs(poem)
-        firstPattern = patterns.patterns(normalizer.normalizing(first))
-        secondPattern = patterns.patterns(normalizer.normalizing(second))
-        label = meters.match_meter(firstPattern, secondPattern, meters.meters, meters.names)
-        if not label:
-            firstPattern = patterns.patterns(normalizer.normalizing(first), True)
-            secondPattern = patterns.patterns(normalizer.normalizing(second))
-            label = meters.match_meter(firstPattern, secondPattern, meters.meters, meters.names)
-        if not label:
-            firstPattern = patterns.patterns(normalizer.normalizing(first))
-            secondPattern = patterns.patterns(normalizer.normalizing(second), True)   
-            label = meters.match_meter(firstPattern, secondPattern, meters.meters, meters.names)     
-        if not label:
-            firstPattern = patterns.patterns(normalizer.normalizing(first), True)
-            secondPattern = patterns.patterns(normalizer.normalizing(second), True)
-            label = meters.match_meter(firstPattern, secondPattern, meters.meters, meters.names)
+        label=analyser(poem)
         if len(label)==1:
             st.success(f"البيت على بحر {label[0]}")
         elif len(label)>1:
