@@ -5,7 +5,7 @@ def patterns_word(s):
       result+="1" 
     elif s[i]=="\u0652":
       result+="0"
-    elif s[i]=="ا" and i==2 and s[0] in "وفبك" and s[i+2:i+3]=="\u0652":
+    elif s[i]=="ا" and i==2 and s[0] in "وفبكأتل" and s[i+2:i+3]=="\u0652":
       continue
     elif s[i] in "اوي" and 0<i<len(s)-1 :
       if s[i-1] in ["\u064E","\u064F","\u0650"] and s[i+1] not in ["\u064E","\u064F","\u0650","\u0652"]:
